@@ -71,6 +71,8 @@ $.csv.toArray(csv, options, callback)
 
 Useful for parsing multi-line CSV data into a two-dimensional array of `[record][values].`
 
+The final record can omit the trailing newline, even when it contains only one field.
+
 *Structure:*
 
 ```javascript

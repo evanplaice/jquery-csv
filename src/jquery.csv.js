@@ -259,9 +259,9 @@ RegExp.escape = function (s) {
           // console.log('val:' + m0 + ' state:' + state);
         })
 
-        // submit the last entry
-        // ignore null last line
-        if (entry.length !== 0) {
+        // A lone field has no separator to submit it. Accept closed quotes or unquoted data.
+        const singleField = options.state.colNum === 1 && (state === 2 || state === 3)
+        if (entry.length !== 0 || singleField) {
           endOfValue()
           endOfEntry()
         }

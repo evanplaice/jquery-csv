@@ -15,3 +15,16 @@ test('$.csv.toArrays() - should be able to parse multi-entry/multi-cell input wi
   t.deepEqual(result, expect)
   t.end()
 })
+
+test('$.csv.toArrays() - should keep a single field without a trailing newline', (t) => {
+  t.deepEqual(csv.toArrays('a'), [['a']])
+  t.deepEqual(csv.toArrays('"a"\r\n"b"'), [['a'], ['b']])
+  t.end()
+})
+
+test('$.csv.toArrays() - should distinguish a quoted empty field from a missing row', (t) => {
+  t.deepEqual(csv.toArrays('a\n""'), [['a'], ['']])
+  t.deepEqual(csv.toArrays('a\n'), [['a']])
+  t.deepEqual(csv.toArrays(''), [])
+  t.end()
+})
